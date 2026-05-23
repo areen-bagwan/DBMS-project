@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hospital Management System</title>
+<link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="logo">🏥 MediCare HMS</div>
+  <ul>
+    <li><a href="#dashboard" class="nav-link active" data-tab="dashboard">Dashboard</a></li>
+    <li><a href="#patients" class="nav-link" data-tab="patients">Patients</a></li>
+    <li><a href="#doctors" class="nav-link" data-tab="doctors">Doctors</a></li>
+    <li><a href="#appointments" class="nav-link" data-tab="appointments">Appointments</a></li>
+    <li><a href="#bills" class="nav-link" data-tab="bills">Bills</a></li>
+    <li><a href="#audit" class="nav-link" data-tab="audit">Audit Log</a></li>
+  </ul>
+</nav>
+
+<!-- NOTIFICATION -->
+<div id="notification" class="notification"></div>
+
+<main class="container">
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="tab active">
+    <h1>Hospital Dashboard</h1>
+    <div class="cards">
+      <div class="card"><h3>Total Patients</h3><p id="stat-patients">0</p></div>
+      <div class="card"><h3>Total Doctors</h3><p id="stat-doctors">0</p></div>
+      <div class="card"><h3>Appointments</h3><p id="stat-appointments">0</p></div>
+      <div class="card"><h3>Total Revenue (₹)</h3><p id="stat-revenue">0</p></div>
+    </div>
+    <button class="btn" onclick="loadRevenueCursor()">Run Cursor: Total Revenue</button>
+  </section>
+
+  <!-- PATIENTS -->
+  <section id="patients" class="tab">
+    <h1>Patients</h1>
+    <div class="panel">
+      <h2>Add Patient</h2>
+      <form id="patientForm" class="form-grid">
+        <input type="text" name="name" placeholder="Full Name" required />
+        <input type="number" name="age" placeholder="Age" required />
+        <select name="gender" required>
+          <option value="">Gender</option>
+          <option>Male</option><option>Female</option><option>Other</option>
+        </select>
+        <input type="text" name="phone" placeholder="Phone" required />
+        <input type="text" name="address" placeholder="Address" />
+        <button class="btn" type="submit">Add Patient</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Patient Records</h2>
+      <input type="text" id="searchPatient" placeholder="Search by name or phone..." class="search"/>
+      <table>
+        <thead><tr>
+          <th>ID</th><th>Name</th><th>Age</th><th>Gender</th><th>Phone</th><th>Address</th><th>Action</th>
+        </tr></thead>
+        <tbody id="patientTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- DOCTORS -->
+  <section id="doctors" class="tab">
+    <h1>Doctors</h1>
+    <div class="panel">
+      <h2>Add Doctor</h2>
+      <form id="doctorForm" class="form-grid">
+        <input type="text" name="name" placeholder="Doctor Name" required/>
+        <input type="text" name="specialization" placeholder="Specialization" required/>
+        <input type="text" name="phone" placeholder="Phone" required/>
+        <input type="number" step="0.01" name="fees" placeholder="Consultation Fees" required/>
+        <button class="btn" type="submit">Add Doctor</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>Doctor Records</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Name</th><th>Specialization</th><th>Phone</th><th>Fees (₹)</th></tr></thead>
+        <tbody id="doctorTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- APPOINTMENTS -->
+  <section id="appointments" class="tab">
+    <h1>Appointments</h1>
+    <div class="panel">
+      <h2>Book Appointment <small>(uses Stored Procedure)</small></h2>
+      <form id="appointmentForm" class="form-grid">
+        <select name="patient_id" id="apptPatient" required></select>
+        <select name="doctor_id"  id="apptDoctor"  required></select>
+        <input type="date" name="appointment_date" required/>
+        <button class="btn" type="submit">Book</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>Scheduled Appointments</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Patient</th><th>Doctor</th><th>Specialization</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody id="appointmentTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- BILLS -->
+  <section id="bills" class="tab">
+    <h1>Bills</h1>
+    <div class="panel">
+      <h2>Generate Bill <small>(GST via SQL Function + Transaction)</small></h2>
+      <form id="billForm" class="form-grid">
+        <select name="patient_id" id="billPatient" required></select>
+        <input type="number" step="0.01" name="amount" placeholder="Amount (₹)" required/>
+        <button class="btn" type="submit">Generate</button>
+      </form>
+    </div>
+    <div class="panel">
+      <h2>Bill Records</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Patient</th><th>Amount</th><th>GST (18%)</th><th>Total</th><th>Date</th></tr></thead>
+        <tbody id="billTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- AUDIT -->
+  <section id="audit" class="tab">
+    <h1>Audit Log <small>(populated by Trigger)</small></h1>
+    <div class="panel">
+      <table>
+        <thead><tr><th>ID</th><th>Action</th><th>Patient ID</th><th>Patient Name</th><th>Time</th></tr></thead>
+        <tbody id="auditTable"></tbody>
+      </table>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">© 2025 MediCare HMS – DBMS Mini Project</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
